@@ -25,11 +25,11 @@ The goal of this project is to implement the core acoustic identification algori
 - **Real-Time Hardware Ingestion:** Integrated `NAudio.Wave.WaveIn` to capture raw audio at CD quality ($44,100\text{ Hz}$, 16-bit mono).
 - **Bitwise PCM Unpacking:** Direct little-endian byte reconstruction into signed 16-bit integers using bitwise shift operations: `(short)(b1 << 8 | b0)`.
 - **Amplitude Normalization:** Full-scale linear mapping from 16-bit dynamic range `[-32768, 32767]` to normalized 32-bit single-precision floats `[-1.0f, 1.0f]`.
-- **Sliding Window Accumulator:** Thread-safe FIFO sample accumulation with fixed-size frame extraction:
+- **Sliding Window Accumulator:** FIFO sample accumulation with fixed-size frame extraction:
   - **Window Size ($N$):** $4096 \text{ samples} \approx 92.88\text{ ms}$
   - **Hop Size ($H$):** $1024 \text{ samples} \approx 23.22\text{ ms}$
   - **Temporal Overlap:** $75\%$ overlap between consecutive analytical windows.
-- **Event-Driven Dispatch:** Sliced analytical frames are dispatched through multicast delegates (`Action<float[]>`) to decoupled consumers without blocking hardware audio buffers.
+- **Event-Driven Dispatch:** Sliced analytical frames are dispatched through multicast delegates (`Action<float[]>`) to decoupled consumers synchronously on the capture thread.
 
 ---
 
@@ -62,7 +62,7 @@ The goal of this project is to implement the core acoustic identification algori
 - **Runtime:** .NET 10 SDK
 - **OS Platform:** Windows (utilizes Windows Multimedia API via NAudio)
 - **Audio Library:** NAudio 3.0.0 (used strictly for hardware I/O)
-- **Language Features:** C# 12 / 13 (Pattern matching, nullable references, modern memory spans)
+- **Language Features:** C# 14 (.NET 10)
 
 ---
 
@@ -72,7 +72,7 @@ The goal of this project is to implement the core acoustic identification algori
 
 ```powershell
 # Clone the repository
-git clone https://github.com/<your-username>/mini-shazam.git
+git clone https://github.com/amrouanka/mini-shazam.git
 cd mini-shazam
 
 # Restore dependencies
